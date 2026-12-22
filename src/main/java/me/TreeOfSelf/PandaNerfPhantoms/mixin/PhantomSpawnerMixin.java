@@ -65,7 +65,7 @@ public abstract class PhantomSpawnerMixin {
 
 					if (difficulty.isHarderThan(random.nextFloat() * 3.0F)) {
 						ServerStatsCounter stats = player.getStats();
-						int value = Mth.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
+						int value = Math.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
 
 						if (random.nextInt(value) >= PandaNerfPhantoms.CONFIG.getInsomniaThresholdTicks()) {
 							BlockPos spawnPos = playerPos.above(20 + random.nextInt(15)).east(-10 + random.nextInt(21)).south(-10 + random.nextInt(21));

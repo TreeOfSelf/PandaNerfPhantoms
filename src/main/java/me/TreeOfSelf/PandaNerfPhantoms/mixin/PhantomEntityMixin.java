@@ -28,7 +28,7 @@ public abstract class PhantomEntityMixin {
 		LivingEntity target = phantom.getTarget();
 		if (target instanceof Player player && player instanceof ServerPlayer serverPlayer) {
 			ServerStatsCounter stats = serverPlayer.getStats();
-			int rested = Mth.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
+			int rested = Math.clamp(stats.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
 			if (rested < PandaNerfPhantoms.CONFIG.getInsomniaThresholdTicks()) {
 				if (phantom.getRandom().nextInt(10) == 0) {
 					phantom.igniteForTicks(10);
